@@ -374,6 +374,8 @@ export default {
   justify-content: space-around;
   height: 250px;
   gap: 0.5rem;
+  /* Twelve monthly bars don't fit on a phone; let the chart scroll inside its card rather than widen the page. */
+  overflow-x: auto;
 }
 
 .bar-wrapper {

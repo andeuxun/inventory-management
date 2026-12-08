@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: look-like-linear
+expected_outcome: |
+  The client gets a modern SaaS shell with a left sidebar navigation, consistent design tokens and polished cards and tables, with no lost pages or features, no new dependencies and no emojis.
