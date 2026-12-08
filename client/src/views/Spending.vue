@@ -519,6 +519,8 @@ export default {
 
 .chart-legend {
   display: flex;
+  /* Wrap legend items onto a second line on narrow screens. */
+  flex-wrap: wrap;
   gap: 1.5rem;
   font-size: 0.875rem;
 }
@@ -631,6 +633,9 @@ export default {
 
 .chart-area {
   flex: 1;
+  /* Flex items default to min-width: auto, so twelve bars would widen the page on phones; allow shrinking and scroll inside the chart instead. */
+  min-width: 0;
+  overflow-x: auto;
   display: flex;
   align-items: flex-end;
   justify-content: space-around;
@@ -694,7 +699,8 @@ export default {
 
 .two-column-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  /* min() keeps the 450px column minimum on desktop but lets the single column shrink to the screen on phones. */
+  grid-template-columns: repeat(auto-fit, minmax(min(450px, 100%), 1fr));
   gap: 1.75rem;
 }
 
@@ -771,6 +777,8 @@ export default {
 
 .transactions-table-container {
   overflow-y: auto;
+  /* Scroll the table sideways inside its card on narrow screens instead of widening the whole page. */
+  overflow-x: auto;
   max-height: 400px;
 }
 

@@ -1112,6 +1112,76 @@ export default {
   background: #eff6ff !important;
 }
 
+/* Phone layout: the two-column grids use fixed-size children (200px donuts,
+   120px bar labels) that force the page wider than the screen. Collapse to one
+   column and let grid/flex children shrink (min-width: 0) so nothing sets the
+   page width. Placed after the base rules so it wins; desktop is untouched. */
+@media (max-width: 768px) {
+  .charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chart-card,
+  .chart-content {
+    min-width: 0;
+  }
+
+  .order-health-container {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .order-health-chart {
+    padding: 0;
+    min-width: 0;
+  }
+
+  .order-health-metrics {
+    min-width: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .health-metric {
+    width: auto;
+    flex: 1 1 100px;
+    min-width: 0;
+  }
+
+  .donut-chart {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .donut-svg,
+  .donut-svg-compact {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+  }
+
+  .horizontal-bar-chart {
+    padding: 0;
+    gap: 1rem;
+  }
+
+  .h-bar-label {
+    width: 80px;
+    min-width: 80px;
+  }
+
+  .line-chart {
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .page-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+
 /* Tasks Card Styles */
 .tasks-card {
   margin-bottom: 2rem;

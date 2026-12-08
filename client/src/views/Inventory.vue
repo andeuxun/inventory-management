@@ -242,6 +242,8 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  /* Let the search box drop below the title on phones instead of pushing past the screen edge. */
+  flex-wrap: wrap;
   gap: 1.5rem;
   padding: 1.25rem 1.5rem;
   border-bottom: 1px solid #e2e8f0;
@@ -258,7 +260,8 @@ export default {
   position: relative;
   display: flex;
   align-items: center;
-  min-width: 300px;
+  /* min() keeps the 300px minimum on desktop but caps it at the container width, so it can't widen the page on phones. */
+  min-width: min(300px, 100%);
 }
 
 .search-icon {
