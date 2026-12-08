@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cramped-nav-japanese
+expected_outcome: |
+  Navigation moves to a left sidebar whose labels are all translated (including Reports), FilterBar stays sticky in the right place, the profile and language dropdowns open fully on screen from the sidebar, and spacing is consistent.

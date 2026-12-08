@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: full-sidebar-redesign
+expected_outcome: |
+  App.vue uses a fixed left sidebar with all six routes, brand and user controls; spacing comes from shared tokens; the build passes and all existing features (filters, profile menu, tasks modal, language switch) still work.
